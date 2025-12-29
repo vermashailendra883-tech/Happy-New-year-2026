@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2026</title>
+<!-- हिंदी और स्टाइलिश फोंट्स -->
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --saffron: #FF9933;
+        --maroon: #800000;
+        --gold: #FFD700;
+        --cream: #fff5e6;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Tiro Devanagari Hindi', serif;
+        background: radial-gradient(circle, #ffcc80, #ff9933, #e65100);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow-x: hidden;
+    }
+
+    /* --- MAIN CARD --- */
+    .card {
+        position: relative;
+        width: 95%;
+        max-width: 420px;
+        background: #fff;
+        border: 4px solid var(--gold);
+        border-radius: 15px;
+        padding: 15px;
+        text-align: center;
+        box-shadow: 0 0 50px rgba(139, 0, 0, 0.5);
+        z-index: 10;
+        margin: 20px 0;
+        overflow: hidden;
+    }
+
+    /* हेडर सजावट */
+    .top-decor { font-size: 40px; color: var(--saffron); margin-top: -10px; text-shadow: 2px 2px 0 #00000020; }
+    
+    h1 {
+        font-family: 'Rozha One', serif;
+        color: var(--maroon);
+        font-size: 28px;
+        margin: 5px 0;
+        text-shadow: 1px 1px 1px #ffcc80;
+    }
+
+    .year {
+        font-size: 48px;
+        background: linear-gradient(to right, #ff512f, #dd2476);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: bold;
+    }
+
+    /* शुभकामना टेक्स्ट */
+    .wishes-text {
+        background: var(--cream);
+        color: #d84315;
+        padding: 10px;
+        border-radius: 8px;
+        font-weight: bold;
+        font-size: 16px;
+        margin: 10px 0;
+        border-left: 5px solid var(--saffron);
+        line-height: 1.5;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    /* --- PHOTO FRAME (NO CROP / FULL VIEW) --- */
+    .photo-frame {
+        width: 100%;
+        height: 320px; 
+        background-color: #000; /* ब्लैक बैकग्राउंड ताकि फोटो साफ़ दिखे */
+        border: 5px double var(--gold);
+        border-radius: 10px;
+        margin: 15px 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        position: relative;
+    }
+
+    /* कोने की सजावट */
+    .corner { position: absolute; width: 30px; height: 30px; border: 3px solid var(--saffron); z-index: 5; }
+    .tl { top: 5px; left: 5px; border-right: 0; border-bottom: 0; }
+    .tr { top: 5px; right: 5px; border-left: 0; border-bottom: 0; }
+    .bl { bottom: 5px; left: 5px; border-right: 0; border-top: 0; }
+    .br { bottom: 5px; right: 5px; border-left: 0; border-top: 0; }
+
+    #userPhoto {
+        max-width: 100%;
+        max-height: 100%;
+        width: auto; height: auto;
+        object-fit: contain; /* फोटो नहीं कटेगी */
+    }
+
+    /* --- BUTTONS --- */
+    .file-btn {
+        background: var(--maroon);
+        color: white;
+        padding: 10px 25px;
+        border-radius: 50px;
+        cursor: pointer;
+        font-size: 14px;
+        display: inline-block;
+        margin-bottom: 10px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+
+    .whatsapp-btn {
+        background: linear-gradient(45deg, #25D366, #128C7E);
+        color: white;
+        border: none;
+        width: 100%;
+        padding: 12px;
+        font-size: 18px;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+        margin-bottom: 15px;
+        animation: pulse 2s infinite;
+    }
+
+    /* --- ADVERTISEMENT STYLING --- */
+    .ad-wrapper {
+        margin-top: 10px;
+        padding: 5px;
+        background: #f4f4f4;
+        border: 1px dashed #ccc;
+        border-radius: 5px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    /* --- CANVAS --- */
+    #canvas {
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        z-index: 1; pointer-events: none;
+    }
+    
+    @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.02); } 100% { transform: scale(1); } }
+
+</style>
+</head>
+<body onclick="enableAudio()">
+
+    <!-- AUDIO PLAYER -->
+    <audio id="bgMusic" loop autoplay>
+        <!-- सुनिश्चित करें कि फाइल का नाम wishes.mp3 ही हो -->
+        <source src="wishes.mp3" type="audio/mp3">
+    </audio>
+
+    <canvas id="canvas"></canvas>
+
+    <div class="card">
+        <div class="top-decor">🕉️ ✨ 🕉️</div>
+        <h1>नव वर्ष की शुभकामनाएं<br><span class="year">2026</span></h1>
+
+        <div class="wishes-text">
+            "आपको और आपके पूरे परिवार को<br>
+            नए साल की हार्दिक शुभकामनाएं।"<br>
+            🙏 जय श्री राम 🙏
+        </div>
+
+        <!-- PHOTO SECTION -->
+        <div class="photo-frame">
+            <div class="corner tl"></div><div class="corner tr"></div>
+            <div class="corner bl"></div><div class="corner br"></div>
+            <img id="userPhoto" src="https://cdn-icons-png.flaticon.com/512/8802/8802672.png" alt="Happy New Year">
+        </div>
+
+        <label class="file-btn">
+            📷 अपनी फोटो चुनें
+            <input type="file" style="display:none" accept="image/*" onchange="uploadImage(event)">
+        </label>
+
+        <!-- WhatsApp Button -->
+        <button class="whatsapp-btn" onclick="shareToWhatsApp()">
+            🚀 WhatsApp पर भेजें
+        </button>
+
+        <!-- ========================================= -->
+        <!--             ADVERTISEMENT SECTION         -->
+        <!-- ========================================= -->
+        
+        <!-- AD 1: 320x50 Banner (Perfect for Mobile) -->
+        <div class="ad-wrapper">
+            <script>
+                atOptions = {
+                    'key' : '4acc0331fedb6a2050fa6fc5179175d7',
+                    'format' : 'iframe',
+                    'height' : 50,
+                    'width' : 320,
+                    'params' : {}
+                };
+            </script>
+            <script type="text/javascript" src="https://www.highperformanceformat.com/4acc0331fedb6a2050fa6fc5179175d7/invoke.js"></script>
+        </div>
+
+        <!-- AD 2: EffectiveGateCPM (Container) -->
+        <div class="ad-wrapper" style="margin-top: 5px;">
+            <script async="async" data-cfasync="false" src="https://pl28208324.effectivegatecpm.com/2d3e3e20d096ece9151df243cb876ebf/invoke.js"></script>
+            <div id="container-2d3e3e20d096ece9151df243cb876ebf"></div>
+        </div>
+        <!-- ========================================= -->
+
+    </div>
+
+<script>
+    /* 1. AUDIO HANDLING */
+    const audio = document.getElementById('bgMusic');
+    window.onload = function() {
+        audio.play().catch(() => console.log("User interaction needed for audio"));
+        initAnimation();
+    };
+    function enableAudio() {
+        if (audio.paused) audio.play();
+    }
+
+    /* 2. PHOTO UPLOAD */
+    function uploadImage(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('userPhoto').src = e.target.result;
+                enableAudio(); // Play audio when photo is uploaded
+            }
+            reader.readAsDataURL(file);
+        }
+    }
+
+    /* 3. WHATSAPP SHARE */
+    function shareToWhatsApp() {
+        const text = "✨ *Happy New Year 2026* ✨\n\nआपको और आपके पूरे परिवार को नए साल की हार्दिक शुभकामनाएं।\n\n👇 यहाँ देखें:\n" + window.location.href;
+        window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+    }
+
+    /* 4. ANIMATION (Flowers) */
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    
+    let particles = [];
+    const colors = ['#FF9933', '#FFD700', '#FF4500', '#FFFFFF'];
+
+    class Flower {
+        constructor() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * -canvas.height;
+            this.size = Math.random() * 6 + 4;
+            this.speed = Math.random() * 2 + 1;
+            this.color = colors[Math.floor(Math.random() * colors.length)];
+        }
+        update() {
+            this.y += this.speed;
+            if (this.y > canvas.height) this.y = -10;
+        }
+        draw() {
+            ctx.beginPath();
+            ctx.fillStyle = this.color;
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    }
+    function initAnimation() {
+        for(let i=0; i<60; i++) particles.push(new Flower());
+        animate();
+    }
+    function animate() {
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        particles.forEach(p => { p.update(); p.draw(); });
+        requestAnimationFrame(animate);
+    }
+</script>
+
+</body>
+</html>
